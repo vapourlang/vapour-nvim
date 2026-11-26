@@ -1,17 +1,10 @@
 " Vim syntax file
-" Language:	      vapour
-" Maintainer:	      This runtime file is looking for a new maintainer.
-" Former Maintainers: Jakson Aquino <jalvesaq@gmail.com>
-"                     Vaidotas Zemlys <zemlys@gmail.com>
-"                     Tom Payne <tom@tompayne.org>
-" Contributor:        Johannes Ranke <jranke@uni-bremen.de>
-" Former Repository:  https://github.com/jalvesaq/R-Vim-runtime
-" Filenames:          *.vp
-" Last Change:        2023 Dec 24  08:05AM
-"   2024 Feb 19 by Vim Project (announce adoption)
+" Language:    Vapour
+" Filenames:   *.vp
+" URL:         https://vapour.run
 "
-" NOTE: The highlighting of R functions might be defined in
-" runtime files created by a filetype plugin, if installed.
+" Derived from Vim's R syntax file (runtime/syntax/r.vim) by
+" Jakson Aquino, Vaidotas Zemlys, Tom Payne and Johannes Ranke.
 "
 " CONFIGURATION:
 "   Syntax folding can be turned on by
@@ -21,8 +14,6 @@
 "   ROxygen highlighting can be turned off by
 "
 "      let r_syntax_hl_roxygen = 0
-"
-" Some lines of code were borrowed from Zhuojun Chen.
 
 if exists("b:current_syntax")
   finish
@@ -159,17 +150,10 @@ if g:r_syntax_hl_roxygen
 endif
 
 
-if &filetype == "rhelp"
-  " string enclosed in double quotes
-  syn region rString contains=rSpecial,@Spell start=/"/ skip=/\\\\\|\\"/ end=/"/
-  " string enclosed in single quotes
-  syn region rString contains=rSpecial,@Spell start=/'/ skip=/\\\\\|\\'/ end=/'/
-else
-  " string enclosed in double quotes
-  syn region rString contains=rSpecial,rStrError,@Spell start=/"/ skip=/\\\\\|\\"/ end=/"/
-  " string enclosed in single quotes
-  syn region rString contains=rSpecial,rStrError,@Spell start=/'/ skip=/\\\\\|\\'/ end=/'/
-endif
+" string enclosed in double quotes
+syn region rString contains=rSpecial,rStrError,@Spell start=/"/ skip=/\\\\\|\\"/ end=/"/
+" string enclosed in single quotes
+syn region rString contains=rSpecial,rStrError,@Spell start=/'/ skip=/\\\\\|\\'/ end=/'/
 
 syn match rStrError display contained "\\."
 
@@ -237,16 +221,11 @@ syn match rOperator    "&"
 syn match rOperator    '-'
 syn match rOperator    '\*'
 syn match rOperator    '+'
-if &filetype == "quarto" || &filetype == "rmd" || &filetype == "rrst"
-  syn match rOperator    "[|!<>^~`/:]"
-else
-  syn match rOperator    "[|!<>^~/:]"
-endif
+syn match rOperator    "[|!<>^~/:]"
 syn match rOperator    "%\{2}\|%\S\{-}%"
 syn match rOperator '\([!><]\)\@<=='
 syn match rOperator '=='
 syn match rOperator '|>'
-syn match rOperator '\.\.'
 syn match rOperator  '\.\.'
 syn match rOperator  '\.\.\.'
 syn match rOpError  '\*\{3}'
@@ -279,24 +258,7 @@ syn match rBraceError "[)}]" contained
 syn match rCurlyError "[)\]]" contained
 syn match rParenError "[\]}]" contained
 
-" Use Nvim-R to highlight functions dynamically if it is installed
-if !exists("g:r_syntax_fun_pattern")
-  let s:ff = split(substitute(globpath(&rtp, "R/functions.vim"), "functions.vim", "", "g"), "\n")
-  if len(s:ff) > 0
-    let g:r_syntax_fun_pattern = 0
-  else
-    let g:r_syntax_fun_pattern = 1
-  endif
-endif
-
-" Only use Nvim-R to highlight functions if they should not be highlighted
-" according to a generic pattern
-if g:r_syntax_fun_pattern == 1
-  syn match rFunction '[0-9a-zA-Z_\.]\+\s*\ze('
-else
-  " Nvim-R:
-  runtime R/functions.vim
-endif
+syn match rFunction '[0-9a-zA-Z_\.]\+\s*\ze('
 
 syn match rDollar display contained "\$"
 syn match rDollar display contained "@"
@@ -308,27 +270,11 @@ syn match rLstElmt "@[a-zA-Z0-9\\._]*" contains=rDollar
 " Functions that may add new objects
 syn keyword rPreProc     library require attach detach source
 
-if &filetype == "rhelp"
-  syn match rHelpIdent '\\method'
-  syn match rHelpIdent '\\S4method'
-endif
-
 " Type
-syn region rType start=":" end=/\,)\}/ transparent
 syn keyword rType int char any null na num struct dataframe list object array category character complex double func integer list logical matrix numeric vector data.frame
 
 " Name of object with spaces
-if &filetype == "rmd" || &filetype == "rrst" || &filetype == "quarto"
-  syn region rNameWSpace start="`" end="`" contains=rSpaceFun containedin=rmdrChunk
-else
-  syn region rNameWSpace start="`" end="`" contains=rSpaceFun
-endif
-
-if &filetype == "rhelp"
-  syn match rhPreProc "^#ifdef.*"
-  syn match rhPreProc "^#endif.*"
-  syn match rhSection "\\dontrun\>"
-endif
+syn region rNameWSpace start="`" end="`" contains=rSpaceFun
 
 if exists("r_syntax_minlines")
   exe "syn sync minlines=" . r_syntax_minlines
@@ -355,9 +301,6 @@ hi def link rError       Error
 hi def link rFloat       Float
 hi def link rFunction    Function
 hi def link rSpaceFun    Function
-hi def link rHelpIdent   Identifier
-hi def link rhPreProc    PreProc
-hi def link rhSection    PreCondit
 hi def link rInteger     Number
 hi def link rLstElmt     Normal
 hi def link rNameWSpace  Normal
@@ -386,6 +329,6 @@ if g:r_syntax_hl_roxygen
   hi def link rOExamples   SpecialComment
 endif
 
-let b:current_syntax="r"
+let b:current_syntax = "vapour"
 
 " vim: ts=8 sw=2
